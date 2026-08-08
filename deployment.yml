@@ -20,7 +20,7 @@ spec:
         app: myapp
     spec:
       containers:
-      - image: us.icr.io/<your SN labs namespace>/myapp:v1
+      - image: us.icr.io/sn-labs-abdulrazzakb/myapp:v1
         imagePullPolicy: Always
         name: myapp
         ports:
@@ -31,3 +31,15 @@ spec:
             cpu: 50m
           requests:
             cpu: 20m
+        envFrom:
+        - configMapRef:
+            name: myapp-config
+        - secretRef:
+            name: myapp-secret
+        volumeMounts:
+        - name: persistent-storage
+          mountPath: /data
+      volumes:
+      - name: persistent-storage
+        persistentVolumeClaim:
+          claimName: myapp-pvc
